@@ -1,0 +1,31 @@
+** sch_path: /foss/designs/cd/dsrt2026.sch
+**.subckt dsrt2026
+XM1 out in GND GND sky130_fd_pr__nfet_01v8 L=0.15 W=9 nf=1 ad=2.61 as=2.61 pd=18.58 ps=18.58 nrd=0.0322222222222222
++ nrs=0.0322222222222222 sa=0 sb=0 sd=0 mult=1
+XM2 out in net1 net1 sky130_fd_pr__pfet_01v8 L=0.15 W=27 nf=1 ad=7.83 as=7.83 pd=54.58 ps=54.58 nrd=0.0107407407407407
++ nrs=0.0107407407407407 sa=0 sb=0 sd=0 mult=1
+V1 net1 GND 1.8
+V2 in GND 0
+**** begin user architecture code
+ .lib /foss/pdks/sky130A/libs.tech/ngspice/sky130.lib.spice tt
+
+.param mc_mm switch=0
+.param mc_pr switch=1
+
+
+
+.option wnflag=0
+.option savecurrents
+.control
+save all
+dc v2 0 1.8 0.01
+plot in out
+op
+.endc
+
+
+
+**** end user architecture code
+**.ends
+.GLOBAL GND
+.end
